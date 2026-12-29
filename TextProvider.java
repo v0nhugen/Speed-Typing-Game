@@ -33,10 +33,17 @@ public class TextProvider {
 
     private static final Random random = new Random();
 
-    public static String getRandomText(difficultyText) {
-        
-        int index = random.nextInt(difficultyText.length);
-        return TEXTS[index];
+    public static String getRandomText(String difficulty) {
+        String[] texts = easyTexts;
+
+        if (difficulty.equals("Medium")) {
+            texts = mediumTexts;
+        } else if (difficulty.equals("Hard")) {
+            texts = hardTexts;
+        }
+
+        int index = random.nextInt(texts.length);
+        return texts[index];
 
     }
 
